@@ -1,0 +1,38 @@
+name: Mark stale pull requests
+
+on:
+  schedule:
+    - cron: "17 13 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+  pull-requests: write
+
+jobs:
+  stale:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+      pull-requests: write
+    steps:
+      - name: Label stale pull requests (no auto-close)
+        uses: actions/stale@4391f3da665fdf50b6810c1a66712fb9ba21aa93 # v11.0.0
+        with:
+          days-before-stale: -1
+          days-before-issue-stale: -1
+          days-before-issue-close: -1
+          days-before-pr-stale: 30
+          days-before-pr-close: -1
+          days-before-close: -1
+          exempt-draft-pr: true
+          stale-pr-label: stale
+          exempt-pr-labels: "pinned,security,keep,wip,blocked,do-not-merge,real-money,autodeploy"
+          operations-per-run: 300
+          remove-pr-stale-when-updated: true
+          stale-pr-message: >
+            This PR has had no activity for 30 days, so it is labeled stale.
+            Push, comment, or add the `keep` label to clear it.
+            Nothing will be closed automatically.
